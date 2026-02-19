@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TxID Copy Tool</title>
+    <style>
+        body { font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f4f7f9; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; width: 90%; max-width: 400px; }
+        code { display: block; background: #eee; padding: 10px; border-radius: 6px; margin: 15px 0; word-break: break-all; font-size: 0.9rem; }
+        button { background: #4A154B; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; transition: opacity 0.2s; }
+        button:active { opacity: 0.8; }
+        .success { color: #2eb67d; display: none; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>Transaction ID</h3>
+        <code id="txid">Yükleniyor...</code>
+        <button onclick="copyText()" id="btn">📋 Panoya Kopyala</button>
+        <div id="msg" class="success">Kopyalandı!</div>
+    </div>
+
+    <script>
+        // URL'den ?txid=... değerini al
+        const urlParams = new URLSearchParams(window.location.search);
+        const txidValue = urlParams.get('txid');
+        const display = document.getElementById('txid');
+        
+        if (txidValue) {
+            display.innerText = txidValue;
+        } else {
+            display.innerText = "TxID bulunamadı!";
+            document.getElementById('btn').style.display = 'none';
+        }
+
+        function copyText() {
+            navigator.clipboard.writeText(txidValue).then(() => {
+                document.getElementById('msg').style.display = 'block';
+                document.getElementById('btn').innerText = "Kopyalandı ✔️";
+                // Mobil cihazda 1 saniye sonra pencereyi kapatmaya çalış (opsiyonel)
+                setTimeout(() => { window.close(); }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
